@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profit Lab Trading Bootcamp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #000;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(120px);
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    .pulse-dot {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .hover-scale:hover {
+      transform: scale(1.05);
+    }
+
+    .transition-smooth {
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      transform: scale(0.85) translateY(30px);
+      opacity: 0;
+      transition: all 0.35s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="text-white relative">
+
+  <div class="glow bg-yellow-400 w-96 h-96 top-0 left-1/2 -translate-x-1/2"></div>
+
+  <section class="relative max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 z-10">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <div>
+        <div class="flex items-center gap-5 mb-10">
+          <div class="relative">
+            <div class="absolute inset-0 bg-yellow-400/20 blur-2xl rounded-full"></div>
+
+            <div class="relative bg-black border border-yellow-500/20 rounded-3xl px-5 py-4 shadow-2xl">
+              <div class="flex items-center gap-3">
+                <div class="text-4xl font-black tracking-tight text-yellow-400 leading-none">
+                  Profit Lab
+                </div>
+
+                <div class="flex flex-col items-start">
+                  <div class="flex gap-1 items-end mb-1">
+                    <div class="w-1 h-4 bg-yellow-400 rounded-full"></div>
+                    <div class="w-1 h-7 bg-yellow-400 rounded-full"></div>
+                    <div class="w-1 h-5 bg-yellow-400 rounded-full"></div>
+                  </div>
+
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight mb-6">
+          Turn Your Trading Skills Into
+          <span class="text-yellow-400"> Real Market Confidence</span>
+        </h1>
+
+        <p class="text-zinc-400 text-lg leading-relaxed mb-8 max-w-xl">
+          Stop guessing and start trading with a proven strategy. Learn how professional traders analyze markets, manage risk, and build consistency across Forex, Gold, Stocks, Crypto & Indices.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+          <button onclick="scrollToPricing()" class="bg-yellow-400 hover:bg-yellow-300 transition-smooth text-black font-semibold px-6 sm:px-8 py-4 rounded-2xl shadow-2xl hover-scale w-full sm:w-auto text-center">
+            Join Bootcamp Now
+          </button>
+
+          <a href="#learn" class="border border-zinc-700 hover:border-yellow-400 hover:text-yellow-400 transition-smooth px-6 sm:px-8 py-4 rounded-2xl text-zinc-300 w-full sm:w-auto text-center">
+            Learn More
+          </a>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6 text-sm text-zinc-400">
+          <div>
+            <span class="text-yellow-400 font-bold text-2xl">$547</span>
+            <p>One-Time Payment</p>
+          </div>
+
+          <div class="w-px h-10 bg-zinc-700"></div>
+
+          <div>
+            <p class="font-semibold text-white">Beginner Friendly</p>
+            <p>Forex • Gold • Stocks • Crypto • Indices</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-8 shadow-2xl backdrop-blur-xl">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <p class="text-zinc-400 text-sm">Trading Confidence</p>
+            <h3 class="text-3xl font-bold text-yellow-400">90%</h3>
+          </div>
+
+          <div class="bg-yellow-400/10 border border-yellow-500/30 rounded-2xl px-5 py-3 text-yellow-400 font-semibold flex items-center gap-3">
+            <div class="w-2.5 h-2.5 rounded-full bg-green-400 pulse-dot"></div>
+            <span>Live Market Skills</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between bg-black/40 border border-zinc-800 rounded-2xl px-5 py-4">
+            <span class="text-zinc-300">Market Structure</span>
+            <span class="text-green-400">✔</span>
+          </div>
+
+          <div class="flex items-center justify-between bg-black/40 border border-zinc-800 rounded-2xl px-5 py-4">
+            <span class="text-zinc-300">Risk Management</span>
+            <span class="text-green-400">✔</span>
+          </div>
+
+          <div class="flex items-center justify-between bg-black/40 border border-zinc-800 rounded-2xl px-5 py-4">
+            <span class="text-zinc-300">Trend Confirmation</span>
+            <span class="text-green-400">✔</span>
+          </div>
+
+          <div class="flex items-center justify-between bg-black/40 border border-zinc-800 rounded-2xl px-5 py-4">
+            <span class="text-zinc-300">Gold Trading Strategy</span>
+            <span class="text-green-400">✔</span>
+          </div>
+
+          <div class="flex items-center justify-between bg-black/40 border border-zinc-800 rounded-2xl px-5 py-4">
+            <span class="text-zinc-300">Forex News Reading</span>
+            <span class="text-green-400">✔</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <div class="text-center mb-14">
+      <p class="text-yellow-400 uppercase tracking-widest text-sm mb-4">What You'll Learn</p>
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4 leading-tight">Learn The Skills Professional Traders Use Daily</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17l6-6 4 4 7-8"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Price Action Reading</h3>
+        <p class="text-zinc-400 leading-relaxed">Understand market movements and identify high-probability trading opportunities like a professional trader.</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19V5m5 14V9m5 10V3m5 16v-6"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Chart Pattern Mastery</h3>
+        <p class="text-zinc-400 leading-relaxed">Learn to identify powerful chart patterns and trade with confidence using proven market structures.</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Risk-to-Reward Ratio</h3>
+        <p class="text-zinc-400 leading-relaxed">Master proper risk-to-reward calculations to maximize gains while protecting your capital.</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-2 0-4 1-4 3s2 3 4 3 4 1 4 3-2 3-4 3m0-12V5m0 14v-2"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Smart Risk Management</h3>
+        <p class="text-zinc-400 leading-relaxed">Develop disciplined trading habits with professional-level risk management techniques.</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8" stroke-width="2"></circle>
+            <circle cx="12" cy="12" r="3" stroke-width="2"></circle>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Trend Bias Identification</h3>
+        <p class="text-zinc-400 leading-relaxed">Identify market direction early and align your trades with high-probability trends.</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 6h14M5 12h14M5 18h10"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Forex News Reading</h3>
+        <p class="text-zinc-400 leading-relaxed">Understand economic news and market events to trade with greater market awareness.</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 17l5-5 4 4 7-8"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Stock Fundamentals</h3>
+        <p class="text-zinc-400 leading-relaxed">Analyze company fundamentals and make informed trading decisions with confidence.</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8" stroke-width="2"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l2 2"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Best Trading Timings</h3>
+        <p class="text-zinc-400 leading-relaxed">Discover the best times to trade different markets for maximum volatility and opportunity.</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-yellow-400/50 rounded-3xl p-7 transition-smooth hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(250,204,21,0.12)]">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-500/5 border border-yellow-400/20 flex items-center justify-center mb-6 shadow-[0_0_25px_rgba(250,204,21,0.12)]">
+          <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10l9-5 9 5M5 10v8m4-8v8m4-8v8m4-8v8M3 18h18"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-semibold mb-3 leading-snug">Best Prop Firms</h3>
+        <p class="text-zinc-400 leading-relaxed">Get expert guidance on selecting reliable prop firms to scale your trading career.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative px-4 sm:px-6 py-16 max-w-7xl mx-auto">
+    <div class="bg-gradient-to-r from-yellow-500/10 to-yellow-400/5 border border-yellow-500/20 rounded-3xl p-6 sm:p-10 lg:p-14">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-yellow-400 uppercase tracking-widest text-sm mb-4">Exclusive Bonuses</p>
+          <h2 class="text-4xl font-bold mb-6">Powerful Trading Tools Included Free</h2>
+          <p class="text-zinc-300 text-lg leading-relaxed">
+            Get access to premium trading tools designed to simplify your analysis, improve discipline, and help you manage trades like a professional.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <div class="bg-black/40 border border-yellow-500/20 rounded-3xl px-6 py-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-yellow-400 text-black flex items-center justify-center text-2xl font-bold">⚡</div>
+            <div>
+              <h3 class="font-semibold text-lg">Custom Indicator for Pattern Detection</h3>
+              <p class="text-zinc-400 text-sm">Premium tool included with the bootcamp.</p>
+            </div>
+          </div>
+
+          <div class="bg-black/40 border border-yellow-500/20 rounded-3xl px-6 py-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-yellow-400 text-black flex items-center justify-center text-2xl font-bold">⚡</div>
+            <div>
+              <h3 class="font-semibold text-lg">Automated Lot Size Calculation Tool</h3>
+              <p class="text-zinc-400 text-sm">Premium tool included with the bootcamp.</p>
+            </div>
+          </div>
+
+          <div class="bg-black/40 border border-yellow-500/20 rounded-3xl px-6 py-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-yellow-400 text-black flex items-center justify-center text-2xl font-bold">⚡</div>
+            <div>
+              <h3 class="font-semibold text-lg">Automated Risk Management Tool</h3>
+              <p class="text-zinc-400 text-sm">Premium tool included with the bootcamp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-20">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-10 lg:p-16 text-center shadow-2xl">
+      <p class="text-yellow-400 uppercase tracking-widest text-sm mb-4">Enrollment Open</p>
+
+      <h2 class="text-3xl sm:text-5xl font-bold mb-6 leading-tight">Start Your Trading Journey Today</h2>
+
+      <div class="mb-10">
+        <span class="text-5xl sm:text-7xl font-bold text-yellow-400">$547</span>
+        <p class="text-zinc-400 mt-3">One-time payment • Lifetime value</p>
+      </div>
+
+      <button
+        id="secure-spot-button"
+        onclick="openModal()"
+        class="group relative overflow-hidden bg-yellow-400 hover:bg-yellow-300 hover-scale transition-smooth text-black font-bold text-base sm:text-lg px-6 sm:px-10 py-4 sm:py-5 rounded-2xl shadow-2xl w-full sm:w-auto"
+      >
+        Secure Your Spot Now
+      </button>
+
+      <div class="mt-8 flex flex-col items-center gap-5">
+        <p class="text-zinc-300 text-base font-medium leading-relaxed max-w-lg">
+          All live classes, market breakdowns, mentorship, and bootcamp updates will be conducted inside our private Discord community.
+        </p>
+
+        <a
+          href="https://discord.gg/VAkph3Ey3T"
+          target="_blank"
+          class="flex flex-col sm:flex-row items-center justify-center gap-4 text-white transition-smooth text-sm sm:text-base font-semibold bg-[#5865F2] hover:bg-[#4752C4] px-8 py-4 rounded-2xl shadow-2xl hover-scale"
+        >
+          <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center border border-white/10 overflow-hidden">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/discord.svg" alt="Discord" class="w-6 h-6" style="filter: brightness(0) invert(1);" />
+          </div>
+
+          <span>Join Our Private Discord Training Server</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div id="paymentModal" class="modal-overlay fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="modal-content bg-zinc-950 border border-zinc-800 rounded-[28px] p-5 max-w-sm w-full text-center relative shadow-[0_0_60px_rgba(250,204,21,0.12)]">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 text-3xl">×</button>
+
+      <p class="text-yellow-400 uppercase tracking-widest text-xs mb-4">Complete Payment</p>
+      <h2 class="text-3xl font-bold mb-3">Scan To Pay</h2>
+
+      <img src="https://res.cloudinary.com/dpmrbmzrq/image/upload/v1778313900/WhatsApp_Image_2026-05-09_at_12.59.55_PM_inyonz.jpg" class="w-full max-w-xs mx-auto rounded-2xl mb-6" alt="QR Code" />
+
+      <div class="flex items-center gap-4 my-6">
+        <div class="flex-1 h-px bg-zinc-800"></div>
+        <span class="text-zinc-500 text-sm uppercase tracking-widest">OR</span>
+        <div class="flex-1 h-px bg-zinc-800"></div>
+      </div>
+
+      <a
+        href="https://wise.com/pay/r/MAjhYCnjHyKd_UM"
+        target="_blank"
+        class="block w-full bg-yellow-400 hover:bg-yellow-300 transition-smooth text-black font-semibold py-3.5 rounded-2xl"
+      >
+        Pay Using Payment Link
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function scrollToPricing() {
+      const button = document.getElementById('secure-spot-button');
+      button.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      button.classList.add('ring-4', 'ring-yellow-400', 'scale-105');
+
+      setTimeout(() => {
+        button.classList.remove('ring-4', 'ring-yellow-400', 'scale-105');
+      }, 2000);
+    }
+
+    function openModal() {
+      document.getElementById('paymentModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('paymentModal').classList.remove('active');
+    }
+
+    document.getElementById('paymentModal').addEventListener('click', closeModal);
+  </script>
+</body>
+</html>
